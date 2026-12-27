@@ -25,7 +25,8 @@ export function PickerNav({ className }: { className?: string }) {
                 // Phones scroll the nav sideways, which would clip a focus ring drawn outside the link.
                 className="group flex h-11 items-center gap-1.5 px-1.5 whitespace-nowrap max-sm:focus-visible:outline-offset-[-3px]"
               >
-                <Doodle className="chalk size-6 shrink-0 sm:size-7 transition-transform group-hover:-rotate-8" />
+                {/* No room for it beside every name on a phone; the home page has it there. */}
+                <Doodle className="chalk size-7 shrink-0 transition-transform group-hover:-rotate-8 max-sm:hidden" />
                 <span
                   className={cx(
                     "font-hand text-xl font-bold sm:text-2xl",

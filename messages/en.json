@@ -2,19 +2,20 @@
   "home": {
     "meta": {
       "title": "Whozzie – Random Name Picker: Wheel, Dice & Ladder Game",
-      "description": "Pick someone at random, fairly. Write the names once, then spin a wheel, roll dice, or play the ladder game.",
+      "description": "Pick someone at random, fairly. Spin a wheel, roll dice, or play the ladder game with your list of names, or just put your fingers on the screen.",
       "keywords": [
         "random name picker",
         "spin the wheel",
         "random picker",
         "dice roller",
         "ladder game",
+        "finger chooser",
         "random decision tool",
         "who goes first"
       ]
     },
     "heading": "Who's it gonna be?",
-    "lede": "A random name picker for groups. Write the names down once, then spin the wheel, roll the dice, or play the ladder game.",
+    "lede": "A random name picker for groups. Write the names down once, then spin the wheel, roll the dice, or play the ladder game. No time for names? Just put your fingers down.",
     "choose": "Pick a way to decide"
   },
   "site": {
@@ -197,5 +198,41 @@
       "blankResult": "Nope",
       "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}"
     }
+  },
+  "fingers": {
+    "name": "Fingers",
+    "summary": "Everyone puts a finger down. One gets picked.",
+    "meta": {
+      "title": "Finger Chooser – Pick Someone by Touch | Whozzie",
+      "description": "Everyone puts a finger on the phone and one is picked at random. No names, no sign-up, nothing to install.",
+      "keywords": ["finger chooser", "finger picker", "touch picker", "random finger picker", "who goes first"]
+    },
+    "heading": "Fingers down",
+    "lede": "No names needed. Everyone puts a finger on the screen, and one of them gets picked.",
+    "about": {
+      "how": {
+        "title": "How to play",
+        "step1": "Lay a phone or tablet flat and have two or more people each put one finger on the pad. It opens up to fill the screen.",
+        "step2": "Hold still. When no one has joined or left for a moment, the draw starts by itself.",
+        "step3": "Fingers are rubbed out one by one, and the last one gets the red circle. Letting go after the draw starts doesn't get you out of it."
+      },
+      "fair": {
+        "title": "Is it fair?",
+        "body": "Every finger has the same chance, wherever it is and whenever it landed. The order is shuffled in your browser with cryptographic randomness (Web Crypto) once the draw starts. Just watch for anyone sneaking in a second finger."
+      },
+      "uses": {
+        "title": "Good for",
+        "body": "Choosing who goes first in a board game, who pays, or who has to get up, when everyone is around one table. iPhones can follow up to five fingers at once; many Android phones follow ten. For a bigger group, or without a touch screen, <wheel>spin the wheel</wheel> instead."
+      }
+    },
+    "start": "Everyone, put a finger here",
+    "startHint": "Two or more people. Hold still and it starts by itself.",
+    "oneMore": "One more finger…",
+    "hold": "Hold still…",
+    "drawing": "Who's it gonna be?",
+    "picked": "The red circle is it!",
+    "again": "Go again",
+    "lost": "The screen lost track of your fingers. Lift them all and try again, with five or fewer on an iPhone.",
+    "needTouch": "This one needs a touch screen. Open this page on a phone or tablet, or <wheel>spin the wheel</wheel> here."
   }
 }

@@ -26,8 +26,8 @@ const UNDO_MS = 6000;
 type Notice = { text: string } | { removal: Removal };
 
 /**
- * The shared names list, styled as an index card. Every picker shows it; the
- * list itself lives in lib/names so it carries over between pickers.
+ * The shared names list, styled as an index card. The list
+ * itself lives in lib/names so it carries over between the pickers that use it.
  */
 export function NamesCard({
   highlight = null,

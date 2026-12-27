@@ -5,13 +5,14 @@
 # Whozzie
 
 이름을 한 번만 적어 두면 돌림판, 3D 주사위, 사다리타기로 누가 걸릴지 정할 수 있는 랜덤 뽑기 사이트예요.
+이름 적기가 귀찮으면 다 같이 화면에 손가락만 올려도 돼요.
 가입 없이 무료로 [whozzie.vercel.app](https://whozzie.vercel.app/ko)에서 바로 써 볼 수 있어요.
 
 [![CI](https://github.com/zeikar/whozzie/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zeikar/whozzie/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org)
 
-## 뽑는 방법 세 가지
+## 뽑는 방법 네 가지
 
 ### [돌림판](https://whozzie.vercel.app/ko/wheel)
 
@@ -43,9 +44,20 @@
 
 ![사다리타기 화면: 지우의 선이 당첨까지 이어지고, 아래에 모두의 결과가 나온 모습](docs/images/ladder.ko.png)
 
+### [손가락 올리기](https://whozzie.vercel.app/ko/fingers)
+
+이름이 필요 없어요. 두 명 이상이 폰이나 태블릿에 손가락을 하나씩 올리면 판이 화면 전체로 펼쳐져요. 2.5초 동안 아무도
+새로 올리거나 떼지 않으면 저절로 시작해서, 손가락이 하나씩 지워지고 마지막에 남은 손가락에 빨간 동그라미가 그려져요.
+참가자는 시작하는 순간 정해지니까, 그 뒤에 손을 떼도 빠질 수 없어요.
+
+터치 화면이 있어야 하고, 몇 명까지 되는지는 기기에 달려 있어요. 아이폰은 손가락을 한 번에 다섯 개까지, 안드로이드 폰은
+대개 열 개까지 알아봐요. 시작하기 전에 기기가 손가락을 모두 놓치면 화면에 알려 주고 처음부터 다시 해요.
+
+![폰 화면에 손가락 네 개를 올린 모습과, 마지막 손가락에 빨간 펜으로 동그라미가 쳐진 모습](docs/images/fingers.ko.png)
+
 ## 특징
 
-### 세 도구가 같이 쓰는 이름 목록
+### 돌림판, 주사위, 사다리타기가 같이 쓰는 이름 목록
 
 - 이름을 하나씩 적거나 명단을 통째로 붙여 넣으면 돼요. 명단은 한 줄에 한 명씩 쓰든 쉼표로 나누든 상관없고,
   스프레드시트에서 복사한 행도 그대로 받아요. 행 하나가 이름 하나가 되고, `1.` 같은 번호 칸은 빠져요.
@@ -68,6 +80,8 @@
   쉽거든요. 그래서 이름을 무작위 순서로 선 위에 세워서, 가로줄이 어떻게 놓이든 누구나 어느 결과에든 1/n 확률로
   걸리게 했어요. 아래쪽 결과도 섞어 두니까 가려진 칸만 보고는 뭐가 뭔지 알 수 없어요.
   `features/ladder/ladder.test.ts`에서 가로줄이 매번 똑같이 놓이는 사다리로도 확률이 1/n인지 확인해요.
+- **손가락 올리기**: 시작하는 순간 지워지는 순서를 균등하게 섞어요. 그래서 어디에, 언제 올렸는지는 상관없어요. 다만
+  누구 손가락인지는 알 수 없어서, 두 개를 올린 사람은 기회도 두 번이에요.
 
 화면 연출에만 쓰는 난수(손으로 그린 선의 흔들림, 처음 굴리기 전에 주사위가 보여 주는 면)는 시드를 고정한 PRNG로
 만들어서 다시 그려도 똑같이 나와요. 뽑기에는 쓰지 않아요.
@@ -98,6 +112,7 @@
 화면이 데스크톱보다 좁으면 한 단 레이아웃으로 바뀌고, 도구가 보이는 동안 메인 버튼('돌리기', '굴리기', '모두
 공개')이 화면 아래에 붙어 있어요. 시스템에서 동작 줄이기를 켜 두면 모든 도구가 애니메이션 없이 바로 결과를 보여
 주는데, 이때도 똑같이 공정해요. 스크린 리더가 결과를 읽어 주고, 결과 창은 HTML `<dialog>` 요소로 만들었어요.
+손가락 올리기만은 키보드나 마우스로 할 수 없어서, 터치 화면이 없으면 돌림판으로 안내해요.
 
 ![휴대폰 화면의 돌림판, 주사위, 사다리타기와 화면 아래에 붙은 메인 버튼](docs/images/mobile.png)
 
@@ -109,8 +124,8 @@
 - **Tailwind CSS v4**: 디자인 토큰은 CSS 변수로 두고, 라이트/다크 전환은 **next-themes**로 해요.
 - **three.js**, **@react-three/fiber**, **@react-three/drei**, **@react-three/rapier**: 주사위에 써요. 주사위
   페이지에서만, 그것도 페이지가 뜬 다음에 불러와요.
-- **Vitest**: 돌림판과 주사위 판의 기하 계산, 사다리 생성과 공정성, 주사위 승부와 멈춤 판정, 이름 목록, 난수 같은
-  순수 로직을 테스트해요.
+- **Vitest**: 돌림판과 주사위 판의 기하 계산, 사다리 생성과 공정성, 주사위 승부와 멈춤 판정,
+  손가락 올리기의 진행, 이름 목록, 난수 같은 순수 로직을 테스트해요.
 - **ESLint 9** (`eslint-config-next`)로 린트하고, 타입 검사는 **TypeScript 7**로 해요.
 - 배포는 **Vercel**, 방문 통계는 Vercel Analytics예요.
 
@@ -145,14 +160,15 @@ ESLint 10을 지원할 때까지 9로 둬요.
 app/[locale]/             라우트: 홈, 도구별 페이지(뽑기 도구, 그 아래 <PickerNotes>), 404
 app/global-not-found.tsx  어느 라우트에도 맞지 않는 주소의 404 (사이트 레이아웃 적용)
 features/<picker>/        도구별 폴더: 컴포넌트, 순수 로직, 테스트
-components/picker/        모든 도구가 같이 쓰는 것: PickerLayout, NamesCard, NameChip, StickyActions,
+components/picker/        도구들이 같이 쓰는 것: PickerLayout, NamesCard, NameChip, StickyActions,
                           ResultDialog + Verdict + VerdictActions, PickerNotes (페이지 아래 서버 렌더링 안내글)
 components/ui/            Button, Card, TextInput, SegmentedControl, RedPenCircle
 components/site/          헤더, 내비게이션, 언어/테마 전환, 푸터, 분필 필터
 components/icons.tsx      선 아이콘과 도구별 낙서 그림 (PICKER_DOODLES)
 lib/                      site.ts (PICKER_IDS, 사이트 주소), names.ts (공유 이름 목록), random.ts (암호학적 난수),
                           markers.ts (사람별 색), sketch.ts (손그림 경로), metadata.ts, 훅: use-persisted-state
-                          (설정 기억), use-reduced-motion, use-theme-colors (WebGL용 팔레트)
+                          (설정 기억), use-reduced-motion, use-touch-screen,
+                          use-theme-colors (WebGL용 팔레트)
 i18n/                     next-intl 라우팅: 영어는 접두사 없이, 한국어는 /ko
 messages/{en,ko}.json     문구. 도구마다 네임스페이스 하나
 proxy.ts                  언어 라우팅 (Next 16의 미들웨어)
@@ -167,10 +183,10 @@ proxy.ts                  언어 라우팅 (Next 16의 미들웨어)
    `about`(`how.title`과 `how.step1`~`step3`, `fair.title`과 `fair.body`, `uses.title`과 `uses.body`)이 들어가요.
    `about`은 서버에서만 렌더링되고 브라우저로 보내는 메시지에서는 빠져요. `uses.body`에서는
    `<wheel>돌림판</wheel>`처럼 id를 태그로 써서 다른 도구로 가는 링크를 걸 수 있어요.
-3. `features/<id>/`에 `PickerLayout`, `NamesCard`, `StickyActions`(메인 버튼), `ResultDialog` + `VerdictActions`를
-   바탕으로 도구를 만들고, 로직은 일반 모듈로 빼서 옆에 테스트를 두세요. 뽑기는 `lib/random.ts`로 하고, 설정은
-   `usePersistedState`로 기억하고(키는 `whozzie:<id>:<setting>` 형식), `useReducedMotion()`이 true면 바로
-   결과로 넘어가게 하세요.
+3. `features/<id>/`에 `PickerLayout`, `NamesCard`(이름을 안 쓰는 도구면 `aside`를 빼세요), `StickyActions`(메인
+   버튼), `ResultDialog` + `VerdictActions`를 바탕으로 도구를 만들고, 로직은 일반 모듈로 빼서 옆에 테스트를 두세요.
+   뽑기는 `lib/random.ts`로 하고, 설정은 `usePersistedState`로 기억하고(키는 `whozzie:<id>:<setting>` 형식),
+   `useReducedMotion()`이 true면 바로 결과로 넘어가게 하세요.
 4. `app/[locale]/wheel/page.tsx`를 복사해서 `app/[locale]/<id>/page.tsx`를 만드세요. 페이지에는 뽑기 도구를
    넣고, 그 아래에 `<PickerNotes>`를 두세요.
 

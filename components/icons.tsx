@@ -89,8 +89,18 @@ const LadderDoodle = (props: IconProps) => (
   </Icon>
 );
 
+const FingersDoodle = (props: IconProps) => (
+  <Icon viewBox="0 0 64 64" strokeWidth={2.4} {...props}>
+    <path d="M31.8 5.2c8.3-.2 14.9 6.3 14.8 14.5-.1 8.1-6.7 14.6-14.8 14.5-8-.1-14.5-6.6-14.4-14.6.1-7.9 6.5-14.2 14.4-14.4Z" fill="var(--marker-1)" stroke="none" />
+    <path d="M22.6 11.4c5.1-5.6 14-5.5 18.9.2" />
+    <path d="M26.6 41.3 26.4 20c0-3.3 2.4-5.6 5.5-5.6s5.4 2.3 5.4 5.6l.1 14.2 9.6 2.2c3.9.9 6 3.6 5.6 7.5l-1.4 13.7H28.4l-13-15.2c-2-2.5-1.7-5.3.4-6.9 2.2-1.6 4.8-1.2 6.7.9Z" fill="var(--card)" />
+    <path d="M29.6 19.6c.3-1.5 1.2-2.2 2.4-2.2s2.1.8 2.3 2.2" />
+  </Icon>
+);
+
 export const PICKER_DOODLES: Record<PickerId, (props: IconProps) => React.ReactElement> = {
   wheel: WheelDoodle,
   dice: DiceDoodle,
   ladder: LadderDoodle,
+  fingers: FingersDoodle,
 };

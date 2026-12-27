@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { cx } from "@/lib/cx";
 import type { PickerId } from "@/lib/site";
 
 /**
@@ -15,11 +16,11 @@ export function PickerLayout({
   children,
 }: {
   picker: PickerId;
-  /** Usually <NamesCard>. */
-  aside: ReactNode;
+  /** Usually <NamesCard>. Without one (a picker that needs no names) the stage takes the full width. */
+  aside?: ReactNode;
   /** Picker-specific options, e.g. a <Card> of modes or presets. */
   settings?: ReactNode;
-  /** The stage: the wheel, dice table or ladder, and its main action. */
+  /** The stage: the wheel, dice table, ladder or touch pad, and its main action. */
   children: ReactNode;
 }) {
   const t = useTranslations(picker);
@@ -34,8 +35,11 @@ export function PickerLayout({
         <h1 className="font-hand text-5xl leading-[0.95] font-bold sm:text-6xl">{t("heading")}</h1>
         <p className="mt-3 max-w-prose text-lg text-ink-soft">{t("lede")}</p>
       </header>
-      <div className="lg:col-start-1 lg:row-start-2">{aside}</div>
-      <section aria-label={t("name")} className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-2">
+      {aside && <div className="lg:col-start-1 lg:row-start-2">{aside}</div>}
+      <section
+        aria-label={t("name")}
+        className={cx("min-w-0 lg:row-span-2 lg:row-start-2", aside ? "lg:col-start-2" : "lg:col-span-2")}
+      >
         {children}
       </section>
       {settings && <div className="lg:col-start-1 lg:row-start-3">{settings}</div>}

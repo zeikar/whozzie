@@ -67,7 +67,7 @@ export function restoreName(current: readonly string[], name: string, index: num
 }
 
 // ---------------------------------------------------------------------------
-// Shared store: every picker reads the same list, persisted across visits and
+// Shared store: the pickers read the same list, persisted across visits and
 // kept in sync between tabs.
 
 const STORAGE_KEY = "whozzie:names";

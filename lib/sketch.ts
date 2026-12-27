@@ -43,7 +43,7 @@ export function sketchLoop(cx: number, cy: number, rx: number, ry: number, rand:
   // The radius drifts over the stroke so the ends don't meet.
   const drift = 0.06 + rand() * 0.05;
   const tilt = jitter(rand, 0.08);
-  let d = "";
+  const points: [number, number][] = [];
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
     const angle = start + sweep * t;
@@ -53,7 +53,14 @@ export function sketchLoop(cx: number, cy: number, rx: number, ry: number, rand:
     // Rotate slightly so the loop sits at a hand's angle.
     const px = cx + x * Math.cos(tilt) - y * Math.sin(tilt);
     const py = cy + x * Math.sin(tilt) + y * Math.cos(tilt);
-    d += `${i === 0 ? "M" : "L"}${round(px)} ${round(py)}`;
+    points.push([px, py]);
+  }
+  // Curve through the midpoints, so a large loop doesn't show corners.
+  let d = `M${round(points[0][0])} ${round(points[0][1])}`;
+  for (let i = 1; i < steps; i++) {
+    const [x, y] = points[i];
+    const [nextX, nextY] = points[i + 1];
+    d += `Q${round(x)} ${round(y)} ${round((x + nextX) / 2)} ${round((y + nextY) / 2)}`;
   }
   return d;
 }
