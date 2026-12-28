@@ -177,6 +177,7 @@ lib/                      site.ts (PICKER_IDS, 사이트 주소), names.ts (공�
                           use-theme-colors (WebGL용 팔레트)
 i18n/                     next-intl 라우팅: /en과 /ko
 messages/{en,ko}.json     문구. 도구마다 네임스페이스 하나
+vercel.json               옛 주소 whozzie.vercel.app을 새 주소로 넘기는 설정
 ```
 
 ## 뽑기 도구 추가하기

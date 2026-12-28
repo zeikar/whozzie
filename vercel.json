@@ -1,3 +1,71 @@
 {
-  "git": { "deploymentEnabled": { "main": false } }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:locale(en|ko)/:picker(wheel|dice|ladder|fingers){/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "whozzie.vercel.app"
+        }
+      ],
+      "destination": "https://zeikar.dev/whozzie/:locale/:picker/",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(en|ko){/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "whozzie.vercel.app"
+        }
+      ],
+      "destination": "https://zeikar.dev/whozzie/:locale/",
+      "permanent": true
+    },
+    {
+      "source": "/:picker(wheel|dice|ladder|fingers){/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "whozzie.vercel.app"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "ko.*"
+        }
+      ],
+      "destination": "https://zeikar.dev/whozzie/ko/:picker/",
+      "permanent": false
+    },
+    {
+      "source": "/:picker(wheel|dice|ladder|fingers){/}?",
+      "has": [
+        {
+          "type": "host",
+          "value": "whozzie.vercel.app"
+        }
+      ],
+      "destination": "https://zeikar.dev/whozzie/en/:picker/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "whozzie.vercel.app"
+        }
+      ],
+      "destination": "https://zeikar.dev/whozzie/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/google54701745aa1aeaae.html",
+      "destination": "/whozzie/google54701745aa1aeaae.html"
+    }
+  ]
 }

@@ -177,6 +177,7 @@ lib/                      site.ts (PICKER_IDS, site URL), names.ts (the shared l
                           use-theme-colors (the palette for WebGL)
 i18n/                     next-intl routing: /en and /ko
 messages/{en,ko}.json     copy; one namespace per picker
+vercel.json               redirects from the old address, whozzie.vercel.app
 ```
 
 ## Adding a picker
