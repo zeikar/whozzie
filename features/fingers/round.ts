@@ -6,6 +6,18 @@
 
 /** Fewest fingers worth drawing between. */
 export const MIN_FINGERS = 2;
+/**
+ * Most players once fingers leave prints: past this there's no room round a phone.
+ * Held fingers have no limit but the device's.
+ */
+export const MAX_PRINTS = 8;
+/**
+ * An iPhone follows five touches and cancels them all when a sixth lands. A cancel with
+ * at least this many down therefore means the group is too big to hold, not a stray gesture.
+ */
+const PRINTS_FROM = 5;
+/** A press this close to a print, in px, is the same finger coming back. */
+const SAME_SPOT = 48;
 
 /** The parts of a DOM Touch a round needs. */
 export type TouchPoint = Pick<Touch, "identifier" | "clientX" | "clientY">;
@@ -13,7 +25,7 @@ export type TouchPoint = Pick<Touch, "identifier" | "clientX" | "clientY">;
 export type Finger = {
   /** Unique within the round; browsers hand a lifted finger's touch identifier to the next one. */
   key: number;
-  /** The Touch.identifier it's followed by, or null once it lifted after the draw. */
+  /** The Touch.identifier it's followed by, or null for a print or once it lifted after the draw. */
   touch: number | null;
   /** Position in the marker palette: the lowest one free when the finger landed. */
   slot: number;
@@ -24,6 +36,10 @@ export type Finger = {
 
 export type Round = {
   fingers: readonly Finger[];
+  /** Fingers have left prints, so nobody holds: others press to add theirs, and a button starts the draw. */
+  prints: boolean;
+  /** Someone just pressed for a print with no room left. */
+  refused: boolean;
   /**
    * Finger keys in the order they're rubbed out, ending with the pick. Null until
    * the draw, while fingers can still come and go.
@@ -34,7 +50,7 @@ export type Round = {
   nextKey: number;
 };
 
-export const EMPTY_ROUND: Round = { fingers: [], order: null, out: 0, nextKey: 0 };
+export const EMPTY_ROUND: Round = { fingers: [], prints: false, refused: false, order: null, out: 0, nextKey: 0 };
 
 /** The picked finger, once every other one is rubbed out. */
 export function pickedFinger({ fingers, order, out }: Round): Finger | null {
@@ -44,38 +60,64 @@ export function pickedFinger({ fingers, order, out }: Round): Finger | null {
 
 export const isOut = ({ order, out }: Round, key: number) => order !== null && order.indexOf(key) < out;
 
+/** The parts of a TouchEvent a round needs. */
+export type TouchChange = {
+  type: string;
+  /** Every touch now on the pad. */
+  touches: readonly TouchPoint[];
+  /** The touches this event is about. */
+  changed: readonly TouchPoint[];
+};
+
 /**
- * Brings the round in line with every touch now on the pad. Before the draw,
- * fingers join and leave freely. After it the players are fixed: a finger that
- * lifts keeps its last spot, so letting go doesn't get anyone out of the draw,
- * and new touches are ignored.
+ * Takes in a touch event. Before the draw, fingers join and leave freely. If the
+ * device can't follow them all, their prints stand in for them.
  */
-export function syncTouches(round: Round, touches: readonly TouchPoint[]): Round {
-  const touchOf = (finger: Finger) => touches.find((touch) => touch.identifier === finger.touch);
-
-  if (round.order) {
-    return {
-      ...round,
-      fingers: round.fingers.map((finger) => {
-        const touch = touchOf(finger);
-        return touch ? { ...finger, x: touch.clientX, y: touch.clientY } : { ...finger, touch: null };
-      }),
-    };
+export function touch(round: Round, { type, touches, changed }: TouchChange): Round {
+  if (round.order) return follow(round, touches);
+  if (round.prints) return type === "touchstart" ? addPrints(round, changed) : round;
+  if (type === "touchcancel" && round.fingers.length >= PRINTS_FROM) {
+    return { ...round, prints: true, fingers: round.fingers.map((finger) => ({ ...finger, touch: null })) };
   }
 
-  const fingers: Finger[] = [];
-  for (const finger of round.fingers) {
-    const touch = touchOf(finger);
-    if (touch) fingers.push({ ...finger, x: touch.clientX, y: touch.clientY });
-  }
-  let { nextKey } = round;
-  for (const { identifier, clientX, clientY } of touches) {
-    if (fingers.some((finger) => finger.touch === identifier)) continue;
-    let slot = 0;
-    while (fingers.some((finger) => finger.slot === slot)) slot++;
-    fingers.push({ key: nextKey++, touch: identifier, slot, x: clientX, y: clientY });
-  }
-  return { ...round, fingers, nextKey };
+  const staying = round.fingers.filter((finger) => touches.some((touch) => touch.identifier === finger.touch));
+  const kept = follow({ ...round, fingers: staying }, touches);
+  const arriving = touches.filter((touch) => !kept.fingers.some((finger) => finger.touch === touch.identifier));
+  return arriving.reduce((current, touch) => join(current, touch, touch.identifier), kept);
+}
+
+/**
+ * Moves each finger with its touch. One whose touch is gone keeps its last spot, so
+ * letting go doesn't get anyone out of the draw.
+ */
+function follow(round: Round, touches: readonly TouchPoint[]): Round {
+  return {
+    ...round,
+    fingers: round.fingers.map((finger) => {
+      const touch = touches.find((touch) => touch.identifier === finger.touch);
+      return touch ? { ...finger, x: touch.clientX, y: touch.clientY } : { ...finger, touch: null };
+    }),
+  };
+}
+
+function join(round: Round, { clientX, clientY }: TouchPoint, touch: number | null): Round {
+  const { fingers, nextKey } = round;
+  let slot = 0;
+  while (fingers.some((finger) => finger.slot === slot)) slot++;
+  return {
+    ...round,
+    fingers: [...fingers, { key: nextKey, touch, slot, x: clientX, y: clientY }],
+    nextKey: nextKey + 1,
+  };
+}
+
+/** Pressing a print again changes nothing: people do, to check that it took. */
+function addPrints(round: Round, presses: readonly TouchPoint[]): Round {
+  return presses.reduce((current, press) => {
+    const again = current.fingers.some(({ x, y }) => Math.hypot(x - press.clientX, y - press.clientY) < SAME_SPOT);
+    if (again) return current;
+    return current.fingers.length < MAX_PRINTS ? join(current, press, null) : { ...current, refused: true };
+  }, round);
 }
 
 /**

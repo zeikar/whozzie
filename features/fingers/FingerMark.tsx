@@ -11,7 +11,7 @@ const SIZE = 136;
 const CENTER = SIZE / 2;
 
 /**
- * The marker blot under one finger, centered on (x, y) in the viewport. While
+ * The marker blot under one finger, or the print it left, centered on (x, y) in the viewport. While
  * fingers gather, a pen ring draws itself round it as the hold runs down. No
  * `.chalk` grain: it's an SVG filter, too slow to redraw under moving fingers.
  */
@@ -20,12 +20,15 @@ export function FingerMark({
   x,
   y,
   state,
+  print,
   holdKey,
 }: {
   slot: number;
   x: number;
   y: number;
-  state: "waiting" | "holding" | "in" | "out" | "picked";
+  state: "waiting" | "holding" | "still" | "in" | "out" | "picked";
+  /** The finger has lifted and left its print. */
+  print: boolean;
   /** Changes when the hold starts over, which redraws the ring. */
   holdKey: string;
 }) {
@@ -49,6 +52,16 @@ export function FingerMark({
             aria-hidden
           >
             <ellipse cx={CENTER} cy={CENTER} rx={53} ry={50.5} transform={`rotate(${slot * 50} ${CENTER} ${CENTER})`} fill={markerVar(slot, MARKER_COUNT)} />
+            {print && (
+              <path
+                d="M38 82c-5-23 9-43 30-43s34 18 31 41M50 91c-9-21-1-40 18-40s24 18 19 40M62 97c-9-18-5-34 6-34s13 16 7 35M68 76c1 7 0 13-2 19"
+                fill="none"
+                stroke="var(--on-marker)"
+                strokeWidth={3}
+                strokeLinecap="round"
+                opacity={0.55}
+              />
+            )}
             {state !== "waiting" && (
               <path
                 key={holdKey}

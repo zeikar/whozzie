@@ -50,8 +50,10 @@ No names here: two or more people each put a finger on a phone or tablet, and th
 nobody has joined or left for 2.5 seconds, the draw starts by itself. Fingers are rubbed out one at a time, and the last
 one gets the red circle. The players are fixed when the draw starts, so letting go doesn't get anyone out of it.
 
-It needs a touch screen, and the device sets how many can play: iPhones follow up to five fingers at once, many Android
-phones ten. If the device drops everyone's touch before the draw, the page says so and the round starts over.
+It needs a touch screen, and the device sets how many fingers can be held. iPhones follow five and cancel them all when a
+sixth lands, so from there fingers leave prints instead: everyone lifts, anyone without a print presses once to add one,
+up to eight, and a button starts the draw. If a device drops fewer than five touches, that's some gesture getting in the
+way, so the page says so and the round starts over.
 
 ![Four fingers on a phone held down, each on its own color, then the last one circled in red pen](docs/images/fingers.png)
 
