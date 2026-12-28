@@ -222,7 +222,7 @@
       },
       "uses": {
         "title": "Good for",
-        "body": "Choosing who goes first in a board game, who pays, or who has to get up, when everyone is around one table. How many can play depends on the screen. An iPhone only follows five fingers at once, so when a sixth lands, fingers leave prints instead of holding, for up to eight people. For a bigger group, or without a touch screen, <wheel>spin the wheel</wheel>."
+        "body": "Choosing who goes first in a board game, who pays, or who has to get up, when everyone is around one table. How many can play depends on the screen. An iPhone only follows five fingers at once, so once a sixth lands, one press each is enough and nobody has to hold, for up to eight people. For a bigger group, or without a touch screen, <wheel>spin the wheel</wheel>."
       }
     },
     "start": "Everyone, put a finger here",
@@ -233,7 +233,7 @@
     "picked": "The red circle is it!",
     "again": "Go again",
     "lost": "The screen lost track of your fingers. Lift them all and try again.",
-    "prints": "Fingers off! No print yet? Press once.",
+    "prints": "Fingers off! Left out? Press once.",
     "full": "Only room for eight!",
     "begin": "Start with {count}",
     "startOver": "Start over",

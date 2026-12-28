@@ -130,7 +130,6 @@ export function FingersPicker() {
                   slot={slot}
                   x={x}
                   y={y}
-                  print={prints}
                   holdKey={holdKey}
                   state={
                     picked?.key === key

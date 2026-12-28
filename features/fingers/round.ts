@@ -36,7 +36,7 @@ export type Finger = {
 
 export type Round = {
   fingers: readonly Finger[];
-  /** Fingers have left prints, so nobody holds: others press to add theirs, and a button starts the draw. */
+  /** Fingers have left prints (marks that stay once they lift), so nobody holds: others press to add theirs, and a button starts the draw. */
   prints: boolean;
   /** Someone just pressed for a print with no room left. */
   refused: boolean;
