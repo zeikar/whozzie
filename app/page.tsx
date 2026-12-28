@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/metadata";
+import { SITE_URL } from "@/lib/site";
 
 // Link previews don't run the script below, so a shared bare URL shows the English home's card.
-export function generateMetadata(): Promise<Metadata> {
-  return buildMetadata(routing.defaultLocale, "home", "/");
+// The card still links here, so whoever opens it gets their own language.
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await buildMetadata(routing.defaultLocale, "home", "/");
+  return { ...home, openGraph: { ...home.openGraph, url: `${SITE_URL}/` } };
 }
 
 // There's no server to pick a language, so the bare URL does it in the browser: the one last
