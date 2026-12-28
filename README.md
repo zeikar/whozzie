@@ -47,7 +47,7 @@ retype a weekly chore list.
 ### [Fingers](https://zeikar.dev/whozzie/en/fingers/)
 
 No names here: two or more people each put a finger on a phone or tablet, and the pad opens up to fill the screen. Once
-nobody has joined or left for 2.5 seconds, the draw happens by itself: every finger but one disappears, and that one gets
+nobody has joined or left for 3 seconds, the draw happens by itself: every finger but one disappears, and that one gets
 the red circle.
 
 It needs a touch screen, and the device sets how many fingers can be held. iPhones follow five and cancel them all when
