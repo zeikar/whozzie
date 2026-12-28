@@ -6,7 +6,7 @@
 
 A random name picker for groups: write the names once, then spin a wheel, roll 3D dice, or play the ladder game. Or skip
 the names and have everyone put a finger on the screen.
-Free, no sign-up, in English and Korean at **[whozzie.vercel.app](https://whozzie.vercel.app)**.
+Free, no sign-up, in English and Korean at **[zeikar.dev/whozzie](https://zeikar.dev/whozzie/)**.
 
 [![CI](https://github.com/zeikar/whozzie/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zeikar/whozzie/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -14,7 +14,7 @@ Free, no sign-up, in English and Korean at **[whozzie.vercel.app](https://whozzi
 
 ## Four ways to pick
 
-### [Wheel](https://whozzie.vercel.app/wheel)
+### [Wheel](https://zeikar.dev/whozzie/en/wheel/)
 
 Every name gets an equal slice, up to 100 names. The winner is drawn before the wheel moves, and the spin just plays out
 the result, stopping somewhere inside the winner's slice rather than dead center. To pick several people, remove each
@@ -22,7 +22,7 @@ winner from the result slip and spin again.
 
 ![The wheel after a spin: the pointer rests on Jordan's slice, and Jordan's chip is circled in red pen in the names card](docs/images/wheel.png)
 
-### [Dice](https://whozzie.vercel.app/dice)
+### [Dice](https://zeikar.dev/whozzie/en/dice/)
 
 - **Everyone rolls** (2 to 12 names): each person gets a die in their color, and the highest roll is picked. If the top
   roll is tied, only the tied players roll again, until one is left. Everyone gets a place in the standings, and people
@@ -35,7 +35,7 @@ another die gets a nudge to knock it flat. The mode and number of dice are remem
 
 ![Six dice with name tags after a roll: Jordan's 6 is circled, and the standings below show Maya and Priya sharing 4th place](docs/images/dice.png)
 
-### [Ladder game](https://whozzie.vercel.app/ladder) (Amidakuji)
+### [Ladder game](https://zeikar.dev/whozzie/en/ladder/) (Amidakuji)
 
 Names go on top, 2 to 12 of them, and results along the bottom: one winner, an order (1st, 2nd, ...), or your own text,
 such as chores or prizes. The results are shuffled and taped over. Pick a name to trace its line down, crossing every
@@ -44,7 +44,7 @@ retype a weekly chore list.
 
 ![The ladder game after Reveal all: Leo's line traced down to Winner, Leo circled in red pen, and everyone's results listed below](docs/images/ladder.png)
 
-### [Fingers](https://whozzie.vercel.app/fingers)
+### [Fingers](https://zeikar.dev/whozzie/en/fingers/)
 
 No names here: two or more people each put a finger on a phone or tablet, and the pad opens up to fill the screen. Once
 nobody has joined or left for 2.5 seconds, the draw starts by itself. Fingers are rubbed out one at a time, and the last
@@ -104,10 +104,11 @@ The design tokens live in `app/globals.css`.
 
 ### English and Korean
 
-English is at the bare URLs and Korean under `/ko`. A browser set to Korean that opens an English page is sent to its
-`/ko` version, unless English was picked with the language switch in that browser session. Each language has its own
-copy and search metadata. Name input is built for Hangul too: names are normalized to NFC, so a name typed on one
-device and pasted from another counts once, and the Enter that finishes composing a syllable doesn't add half a name.
+English pages are under `/en` and Korean under `/ko`. The bare address opens the language you last picked with the
+language switch in that browser session, or else the first one your browser asks for that the site has. Each language
+has its own copy and search metadata. Name input is built for Hangul too: names are normalized to NFC, so a name typed
+on one device and pasted from another counts once, and the Enter that finishes composing a syllable doesn't add half a
+name.
 
 ### Phones and accessibility
 
@@ -120,8 +121,8 @@ tool that can't be played with a keyboard or mouse; without a touch screen, its 
 
 ## Tech stack
 
-- **Next.js 16** (App Router) and **React 19**. Pages are prerendered for both languages, and `proxy.ts` (Next 16's name
-  for middleware) runs next-intl's locale routing.
+- **Next.js 16** (App Router) and **React 19**. It's exported as plain files (`output: "export"`), with every page
+  prerendered in both languages.
 - **next-intl 4** for routing and copy. Messages are type-checked against `messages/en.json`.
 - **Tailwind CSS v4**, with the design tokens as CSS variables, and **next-themes** for the light/dark switch.
 - **three.js**, **@react-three/fiber**, **@react-three/drei** and **@react-three/rapier** for the dice. They load only on
@@ -129,7 +130,7 @@ tool that can't be played with a keyboard or mouse; without a touch screen, its 
 - **Vitest** for the pure logic: wheel and table geometry, ladder generation and fairness, the dice contest and
   settling, the finger rounds, the names list, randomness.
 - **ESLint 9** with `eslint-config-next`, and **TypeScript 7** for type checking.
-- Hosted on **Vercel**, with Vercel Analytics.
+- Hosted on **GitHub Pages**, with Google Analytics on zeikar.dev only.
 
 ## Getting started
 
@@ -140,25 +141,28 @@ current LTS.
 git clone https://github.com/zeikar/whozzie.git
 cd whozzie
 npm install
-npm run dev        # http://localhost:3000 (Korean at /ko)
+npm run dev        # http://localhost:3000/whozzie
 npm test           # unit tests (Vitest)
 npm run typecheck  # route types + TypeScript 7
 npm run lint
-npm run build      # then npm start to serve it
+npm run build      # static files in out/, for the /whozzie path
 ```
 
 TypeScript is installed side by side: `tsc` is TypeScript 7 (`@typescript/native`), while `typescript` is the TS 6 API
 package that typescript-eslint and `next build` still need. ESLint stays on 9 until `eslint-config-next`'s plugins
 support 10.
 
-CI runs lint, typecheck, tests and the production build on every push to `main` and on pull requests.
+CI runs lint, typecheck, tests and the production build on every push to `main` and on pull requests. A push to `main`
+that passes is then deployed to GitHub Pages.
 
-`NEXT_PUBLIC_BASE_URL` sets the site URL used for canonical links, the sitemap and Open Graph tags. It defaults to
-`https://whozzie.vercel.app`, so set it when you deploy a fork.
+`NEXT_PUBLIC_BASE_URL` sets the site URL (no trailing slash) used for canonical links, the sitemap and Open Graph tags,
+and its path is the base path the site is served from. It defaults to `https://zeikar.dev/whozzie`, so set it when you
+deploy a fork (as a repository variable, for the deploy from CI).
 
 ## Project structure
 
 ```
+app/page.tsx              the bare URL: sends you to /en or /ko
 app/[locale]/             routes: home, one page per picker (the picker, then <PickerNotes>), the 404
 app/global-not-found.tsx  the 404 for URLs that match no route, inside the site's layout
 features/<picker>/        one folder per picker: components, pure logic, tests
@@ -171,9 +175,8 @@ lib/                      site.ts (PICKER_IDS, site URL), names.ts (the shared l
                           markers.ts (colors), sketch.ts (hand-drawn paths), metadata.ts, and hooks:
                           use-persisted-state (remembered settings), use-reduced-motion, use-touch-screen,
                           use-theme-colors (the palette for WebGL)
-i18n/                     next-intl routing: English unprefixed, Korean under /ko
+i18n/                     next-intl routing: /en and /ko
 messages/{en,ko}.json     copy; one namespace per picker
-proxy.ts                  locale routing (Next 16's middleware)
 ```
 
 ## Adding a picker

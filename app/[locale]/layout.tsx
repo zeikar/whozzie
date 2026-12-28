@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Gaegu, Gowun_Dodum } from "next/font/google";
 import { notFound } from "next/navigation";
-import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
+import { Analytics } from "@/components/site/Analytics";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SketchDefs } from "@/components/site/SketchDefs";
@@ -36,8 +36,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// Anything else (e.g. /missing.png, which the proxy skips) matches no route, so
-// app/global-not-found.tsx serves it, rendered on the server and not cached as a page.
+// Anything else matches no route, so app/global-not-found.tsx serves it.
 export const dynamicParams = false;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

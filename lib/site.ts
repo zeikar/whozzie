@@ -1,4 +1,5 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://whozzie.vercel.app";
+/** Where the site is served, without a trailing slash. next.config.ts takes the base path from it. */
+export const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://zeikar.dev/whozzie";
 
 export const SITE_NAME = "Whozzie";
 

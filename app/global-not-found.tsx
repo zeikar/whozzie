@@ -1,20 +1,16 @@
 import "./globals.css";
-import { getLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import LocaleLayout from "./[locale]/layout";
 import LocaleNotFound from "./[locale]/not-found";
 
 // Rendered as a component here, the layout doesn't apply its route exports.
 export { viewport } from "./[locale]/layout";
 
-// Every URL that matches no route lands here. That's the only kind of 404 Next
-// renders on the server (a notFound() thrown by a page comes back as an empty shell
-// that JavaScript fills in), so unknown paths aren't routed into [locale] at all:
-// this page puts the in-locale 404 in the site's layout itself, in the locale the
-// proxy picked for the URL (English when the proxy skipped it, e.g. a missing file).
-export default async function GlobalNotFound() {
-  const locale = await getLocale();
+// Exported as 404.html, the one file GitHub Pages serves for every unknown URL, so it's
+// in the default locale whatever the URL.
+export default function GlobalNotFound() {
   return (
-    <LocaleLayout params={Promise.resolve({ locale })}>
+    <LocaleLayout params={Promise.resolve({ locale: routing.defaultLocale })}>
       <LocaleNotFound />
     </LocaleLayout>
   );

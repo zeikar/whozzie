@@ -15,7 +15,8 @@ export function PickerNav({ className }: { className?: string }) {
       <ul className="flex gap-2 sm:gap-3">
         {PICKER_IDS.map((id) => {
           const href = pickerHref(id);
-          const active = pathname === href;
+          // The pathname ends in a slash (trailingSlash in next.config.ts); hrefs here don't.
+          const active = pathname === `${href}/`;
           const Doodle = PICKER_DOODLES[id];
           return (
             <li key={id}>

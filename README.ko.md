@@ -6,7 +6,7 @@
 
 이름을 한 번만 적어 두면 돌림판, 3D 주사위, 사다리타기로 누가 걸릴지 정할 수 있는 랜덤 뽑기 사이트예요.
 이름 적기가 귀찮으면 다 같이 화면에 손가락만 올려도 돼요.
-가입 없이 무료로 [whozzie.vercel.app](https://whozzie.vercel.app/ko)에서 바로 써 볼 수 있어요.
+가입 없이 무료로 [zeikar.dev/whozzie](https://zeikar.dev/whozzie/ko/)에서 바로 써 볼 수 있어요.
 
 [![CI](https://github.com/zeikar/whozzie/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zeikar/whozzie/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -14,7 +14,7 @@
 
 ## 뽑는 방법 네 가지
 
-### [돌림판](https://whozzie.vercel.app/ko/wheel)
+### [돌림판](https://zeikar.dev/whozzie/ko/wheel/)
 
 이름마다 같은 크기의 칸이 생기고, 100명까지 넣을 수 있어요. 당첨자는 돌림판이 돌기 전에 이미 정해져 있고, 돌아가는
 모습은 그 결과를 보여 주는 연출이에요. 바늘이 멈추는 자리도 칸 안에서 매번 달라요. 여러 명을 뽑으려면 결과 창에서
@@ -22,7 +22,7 @@
 
 ![돌림판을 돌린 뒤: 바늘이 Jordan 칸에 멈추고, 이름 카드의 Jordan에 빨간 펜으로 동그라미가 쳐진 모습](docs/images/wheel.png)
 
-### [주사위 굴리기](https://whozzie.vercel.app/ko/dice)
+### [주사위 굴리기](https://zeikar.dev/whozzie/ko/dice/)
 
 - **다 같이 굴리기** (이름 2~12개): 사람마다 자기 색 주사위를 하나씩 받고, 가장 높은 숫자가 나온 사람이 뽑혀요.
   1등이 여럿이면 그 사람들만 다시 굴려서 한 명이 남을 때까지 가려요. 전체 등수도 함께 나오고, 2등부터는 숫자가
@@ -35,7 +35,7 @@
 
 ![이름표가 붙은 주사위 여섯 개: 6이 나온 Jordan에 동그라미가 쳐져 있고, 아래 등수표에서는 Maya와 Priya가 공동 4등](docs/images/dice.png)
 
-### [사다리타기](https://whozzie.vercel.app/ko/ladder)
+### [사다리타기](https://zeikar.dev/whozzie/ko/ladder/)
 
 위에는 이름(2~12명)을, 아래에는 결과를 적어요. 결과는 당첨 1명, 순서(1번, 2번, ...), 직접 쓰기(청소 당번이나 경품
 같은 것) 중에서 고르면 돼요. 고른 결과는 섞어서 테이프로 가려 둬요. 이름을 누르면 그 사람의 선을 따라 내려가면서
@@ -44,7 +44,7 @@
 
 ![사다리타기 화면: 지우의 선이 당첨까지 이어지고, 아래에 모두의 결과가 나온 모습](docs/images/ladder.ko.png)
 
-### [손가락 올리기](https://whozzie.vercel.app/ko/fingers)
+### [손가락 올리기](https://zeikar.dev/whozzie/ko/fingers/)
 
 이름이 필요 없어요. 두 명 이상이 폰이나 태블릿에 손가락을 하나씩 올리면 판이 화면 전체로 펼쳐져요. 2.5초 동안 아무도
 새로 올리거나 떼지 않으면 저절로 시작해서, 손가락이 하나씩 지워지고 마지막에 남은 손가락에 빨간 동그라미가 그려져요.
@@ -102,9 +102,9 @@
 
 ### 한국어와 영어
 
-영어 페이지는 `/wheel`처럼 접두사가 없고, 한국어 페이지는 `/ko/wheel`처럼 `/ko` 아래에 있어요. 브라우저 언어가
-한국어면 영어 페이지로 들어와도 `/ko` 페이지로 넘어가요. 같은 브라우저 세션에서 헤더의 언어 전환으로 영어를
-골랐다면 영어 그대로 보여요. 문구와 검색용 메타데이터는 언어마다 따로 썼어요.
+영어 페이지는 `/en/wheel`처럼 `/en` 아래에, 한국어 페이지는 `/ko/wheel`처럼 `/ko` 아래에 있어요. 언어 없이
+들어오면 같은 브라우저 세션에서 헤더의 언어 전환으로 고른 언어로, 고른 적이 없으면 브라우저 언어에 맞는 페이지로 보내요. 문구와
+검색용 메타데이터는 언어마다 따로 썼어요.
 
 이름 입력에서는 한글을 특히 챙겼어요. 이름을 NFC로 정규화해서 한 기기에서 입력한 이름과 다른 기기에서 붙여 넣은
 이름이 같으면 하나로 보고, 한글 조합 중에 Enter를 눌러도 반쯤 쓰다 만 이름이 들어가지 않아요.
@@ -120,8 +120,8 @@
 
 ## 기술 스택
 
-- **Next.js 16** (App Router), **React 19**: 두 언어 페이지를 모두 미리 렌더링해요. 언어 라우팅은
-  `proxy.ts`(Next 16부터 미들웨어 대신 쓰는 이름)에서 해요.
+- **Next.js 16** (App Router), **React 19**: 두 언어 페이지를 모두 미리 렌더링해서 정적 파일로
+  내보내요(`output: "export"`).
 - **next-intl 4**: 라우팅과 문구를 맡고, 메시지는 `messages/en.json`을 기준으로 타입 검사해요.
 - **Tailwind CSS v4**: 디자인 토큰은 CSS 변수로 두고, 라이트/다크 전환은 **next-themes**로 해요.
 - **three.js**, **@react-three/fiber**, **@react-three/drei**, **@react-three/rapier**: 주사위에 써요. 주사위
@@ -129,7 +129,7 @@
 - **Vitest**: 돌림판과 주사위 판의 기하 계산, 사다리 생성과 공정성, 주사위 승부와 멈춤 판정,
   손가락 올리기의 진행, 이름 목록, 난수 같은 순수 로직을 테스트해요.
 - **ESLint 9** (`eslint-config-next`)로 린트하고, 타입 검사는 **TypeScript 7**로 해요.
-- 배포는 **Vercel**, 방문 통계는 Vercel Analytics예요.
+- 배포는 **GitHub Pages**, 방문 통계는 Google Analytics예요(zeikar.dev에서만 켜져요).
 
 ## 시작하기
 
@@ -140,25 +140,29 @@ Node.js는 22(22.12 이상), 24, 26 이상 중 하나가 필요해요. Vitest 5�
 git clone https://github.com/zeikar/whozzie.git
 cd whozzie
 npm install
-npm run dev        # http://localhost:3000 (한국어는 /ko)
+npm run dev        # http://localhost:3000/whozzie
 npm test           # 단위 테스트 (Vitest)
 npm run typecheck  # 라우트 타입 생성 + TypeScript 7
 npm run lint
-npm run build      # 프로덕션 빌드, 실행은 npm start
+npm run build      # out/에 정적 파일 생성, /whozzie 경로 기준
 ```
 
 TypeScript는 두 버전을 같이 설치해요. `tsc`는 TypeScript 7(`@typescript/native`)이고, `typescript`는
 typescript-eslint와 `next build`가 아직 쓰는 TS 6 API 패키지예요. ESLint는 `eslint-config-next`의 플러그인이
 ESLint 10을 지원할 때까지 9로 둬요.
 
-`main`에 푸시하거나 PR을 올리면 CI가 린트, 타입 검사, 테스트, 프로덕션 빌드를 돌려요.
+`main`에 푸시하거나 PR을 올리면 CI가 린트, 타입 검사, 테스트, 프로덕션 빌드를 돌려요. `main`은 모두 통과하면
+GitHub Pages에 배포까지 해요.
 
-`NEXT_PUBLIC_BASE_URL`로 canonical 링크, 사이트맵, Open Graph 태그에 쓰는 사이트 주소를 바꿀 수 있어요. 기본값이
-`https://whozzie.vercel.app`이라서 포크해서 배포한다면 꼭 설정하세요.
+`NEXT_PUBLIC_BASE_URL`로 사이트 주소를 바꿀 수 있어요(끝에 `/` 없이). canonical 링크, 사이트맵,
+Open Graph 태그에 쓰이고, 주소의 경로 부분이 사이트의 기본 경로가 돼요. 기본값이
+`https://zeikar.dev/whozzie`라서 포크해서 배포한다면 꼭 설정하세요. CI로 배포할 때는 같은 이름의 저장소
+변수(Variables)로 넣으면 돼요.
 
 ## 프로젝트 구조
 
 ```
+app/page.tsx              언어 없는 주소: /en이나 /ko로 보내요
 app/[locale]/             라우트: 홈, 도구별 페이지(뽑기 도구, 그 아래 <PickerNotes>), 404
 app/global-not-found.tsx  어느 라우트에도 맞지 않는 주소의 404 (사이트 레이아웃 적용)
 features/<picker>/        도구별 폴더: 컴포넌트, 순수 로직, 테스트
@@ -171,9 +175,8 @@ lib/                      site.ts (PICKER_IDS, 사이트 주소), names.ts (공�
                           markers.ts (사람별 색), sketch.ts (손그림 경로), metadata.ts, 훅: use-persisted-state
                           (설정 기억), use-reduced-motion, use-touch-screen,
                           use-theme-colors (WebGL용 팔레트)
-i18n/                     next-intl 라우팅: 영어는 접두사 없이, 한국어는 /ko
+i18n/                     next-intl 라우팅: /en과 /ko
 messages/{en,ko}.json     문구. 도구마다 네임스페이스 하나
-proxy.ts                  언어 라우팅 (Next 16의 미들웨어)
 ```
 
 ## 뽑기 도구 추가하기

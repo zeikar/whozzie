@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cx } from "@/lib/cx";
+import { PICKER_IDS, pickerHref } from "@/lib/site";
 
 const LABELS = {
   en: { short: "EN", full: "English" },
@@ -14,13 +15,15 @@ export function LocaleSwitch() {
   const t = useTranslations("site");
   const current = useLocale();
   const pathname = usePathname();
+  // The 404 page has no counterpart in the other language, so from there it's the home page.
+  const href = PICKER_IDS.some((id) => pathname === `${pickerHref(id)}/`) ? pathname : "/";
 
   return (
     <nav aria-label={t("language")} className="flex items-center">
       {routing.locales.map((locale) => (
         <Link
           key={locale}
-          href={pathname}
+          href={href}
           locale={locale}
           lang={locale}
           hrefLang={locale}

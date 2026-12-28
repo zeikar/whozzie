@@ -4,9 +4,8 @@ import { PICKER_DOODLES } from "@/components/icons";
 import { NamesCard } from "@/components/picker/NamesCard";
 import { Link } from "@/i18n/navigation";
 import { localeFrom } from "@/i18n/locale";
-import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/metadata";
-import { PICKER_IDS, SITE_NAME, SITE_URL, pickerHref } from "@/lib/site";
+import { PICKER_IDS, pickerHref } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   return buildMetadata(await localeFrom(params), "home", "/");
@@ -19,19 +18,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 lg:grid-cols-[minmax(19rem,23rem)_minmax(0,1fr)]">
-      {/* Google takes the site name shown above results from WebSite markup on the home page. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: SITE_NAME,
-            url: `${SITE_URL}/`,
-            inLanguage: routing.locales,
-          }),
-        }}
-      />
       <header className="lg:col-span-2">
         <h1 className="font-hand text-6xl leading-[0.9] font-bold sm:text-8xl">{t("home.heading")}</h1>
         <p className="mt-4 max-w-prose text-lg text-ink-soft">{t("home.lede")}</p>

@@ -8,11 +8,11 @@ import { SITE_NAME, SITE_URL, type PickerId } from "@/lib/site";
 /** Open Graph wants language_TERRITORY. */
 const OG_LOCALE = { en: "en_US", ko: "ko_KR" } satisfies Record<Locale, string>;
 
-/** Absolute URL of `href` in `locale` (the default locale has no prefix). */
+/** Absolute URL of `href` in `locale`, with the trailing slash every page has (trailingSlash in next.config.ts). */
 export const localizedUrl = (locale: Locale, href: string) =>
-  `${SITE_URL}${getPathname({ locale, href })}`;
+  `${SITE_URL}${getPathname({ locale, href })}/`;
 
-/** hreflang alternates for `href`: every locale, plus x-default on the unprefixed English URL. */
+/** hreflang alternates for `href`: every locale, plus x-default on the English URL. */
 export const languageAlternates = (href: string) => ({
   ...Object.fromEntries(routing.locales.map((l) => [l, localizedUrl(l, href)])),
   "x-default": localizedUrl(routing.defaultLocale, href),
