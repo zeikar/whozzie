@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shuffle } from "@/lib/random";
-import { EMPTY_ROUND, MAX_PRINTS, draw, isOut, pickedFinger, rubOut, touch, type Round, type TouchPoint } from "./round";
+import { EMPTY_ROUND, MAX_PRINTS, draw, touch, type Round, type TouchPoint } from "./round";
 
 const at = (identifier: number, clientX = identifier * 100, clientY = 50): TouchPoint => ({
   identifier,
@@ -68,8 +67,7 @@ describe("prints", () => {
   });
 
   it("are drawn between like held fingers", () => {
-    const round = rubOut(draw(printed, [4, 2, 0, 1, 3]), Infinity);
-    expect(pickedFinger(round)?.key).toBe(3);
+    expect(draw(printed, 3).picked).toBe(3);
   });
 });
 
@@ -83,28 +81,27 @@ describe("held fingers", () => {
 
 describe("draw", () => {
   it("needs two fingers", () => {
-    expect(draw(landed(0), [0]).order).toBeNull();
+    expect(draw(landed(0), 0).picked).toBeNull();
   });
 
-  it("ignores an order shuffled for other fingers", () => {
+  it("ignores a finger that's gone", () => {
     const round = landed(0, 1, 2);
-    expect(draw(round, [1, 0])).toBe(round);
-    expect(draw(round, [1, 0, 7])).toBe(round);
+    expect(draw(round, 7)).toBe(round);
   });
 
   it("can't be drawn again", () => {
-    const round = draw(landed(0, 1), [1, 0]);
-    expect(draw(round, [0, 1])).toBe(round);
+    const round = draw(landed(0, 1), 1);
+    expect(draw(round, 0)).toBe(round);
   });
 });
 
 describe("after the draw", () => {
-  const drawn = draw(landed(0, 1, 2), [2, 0, 1]);
+  const drawn = draw(landed(0, 1, 2), 1);
 
-  it("keeps a lifted finger in, where it was", () => {
+  it("keeps a lifted finger where it was", () => {
     const round = sync(drawn, [at(0), at(2)]);
     expect(round.fingers[1]).toMatchObject({ key: 1, touch: null, x: 100, y: 50 });
-    expect(pickedFinger(rubOut(round, Infinity))?.key).toBe(1);
+    expect(round.picked).toBe(1);
   });
 
   it("doesn't let a new touch take over a lifted finger, or join", () => {
@@ -112,28 +109,5 @@ describe("after the draw", () => {
     const round = sync(lifted, [at(0), at(1, 999, 999), at(2), at(3)]);
     expect(keys(round)).toEqual([0, 1, 2]);
     expect(round.fingers[1]).toMatchObject({ x: 100, y: 50 });
-  });
-
-  it("rubs out one finger at a time in order, and never the pick", () => {
-    const outKeys = (round: Round) => keys(round).filter((key) => isOut(round, key));
-    expect(outKeys(drawn)).toEqual([]);
-    const one = rubOut(drawn);
-    expect(outKeys(one)).toEqual([2]);
-    expect(pickedFinger(one)).toBeNull();
-    const two = rubOut(one);
-    expect(outKeys(two)).toEqual([0, 2]);
-    expect(pickedFinger(two)?.key).toBe(1);
-    expect(rubOut(two)).toBe(two);
-  });
-
-  it("picks every finger equally often, whoever landed first", () => {
-    const rounds = 20_000;
-    const counts = [0, 0, 0, 0];
-    const round = landed(0, 1, 2, 3);
-    for (let i = 0; i < rounds; i++) {
-      counts[pickedFinger(rubOut(draw(round, shuffle(keys(round))), Infinity))!.key]++;
-    }
-    // 1/4 each, within 6 standard deviations.
-    for (const count of counts) expect(Math.abs(count - rounds / 4)).toBeLessThan(6 * Math.sqrt(rounds * 0.25 * 0.75));
   });
 });

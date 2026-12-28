@@ -209,15 +209,15 @@
   animation: redpen-draw linear forwards;
 }
 
-/* ...and the nerves of those still in. */
-@keyframes finger-pulse {
-  50% {
-    scale: 1.1;
+/* ...and once the red circle is drawn, the button for another round. Any sooner, a finger landing late could press it. */
+@keyframes finger-again {
+  from {
+    visibility: hidden;
   }
 }
 
-.finger-pulse {
-  animation: finger-pulse 550ms ease-in-out infinite;
+.finger-again {
+  animation: finger-again 0s 1s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -225,10 +225,6 @@
   .finger-hold {
     animation: none;
     stroke-dashoffset: 0;
-  }
-
-  .finger-pulse {
-    animation: none;
   }
 
   /* Hover tilts and press nudges still happen, just without the motion. */

@@ -25,7 +25,7 @@ export function FingerMark({
   slot: number;
   x: number;
   y: number;
-  state: "waiting" | "holding" | "still" | "in" | "out" | "picked";
+  state: "waiting" | "holding" | "still" | "out" | "picked";
   /** Changes when the hold starts over, which redraws the ring. */
   holdKey: string;
 }) {
@@ -35,7 +35,7 @@ export function FingerMark({
     <div className="absolute top-0 left-0 size-0" style={{ transform: `translate(${x}px, ${y}px)` }}>
       <div
         className={cx(
-          "absolute -translate-1/2 transition-[scale,opacity] duration-300 ease-out",
+          "absolute -translate-1/2 transition-[scale,opacity] duration-150 ease-out",
           state === "out" && "scale-50 opacity-0",
           state === "picked" && "z-10 scale-110",
         )}
@@ -45,7 +45,7 @@ export function FingerMark({
             viewBox={`0 0 ${SIZE} ${SIZE}`}
             width={SIZE}
             height={SIZE}
-            className={cx("block", state === "in" && "finger-pulse")}
+            className="block"
             aria-hidden
           >
             <ellipse cx={CENTER} cy={CENTER} rx={53} ry={50.5} transform={`rotate(${slot * 50} ${CENTER} ${CENTER})`} fill={markerVar(slot, MARKER_COUNT)} />

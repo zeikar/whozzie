@@ -47,15 +47,15 @@ retype a weekly chore list.
 ### [Fingers](https://zeikar.dev/whozzie/en/fingers/)
 
 No names here: two or more people each put a finger on a phone or tablet, and the pad opens up to fill the screen. Once
-nobody has joined or left for 2.5 seconds, the draw starts by itself. Fingers are rubbed out one at a time, and the last
-one gets the red circle. The players are fixed when the draw starts, so letting go doesn't get anyone out of it.
+nobody has joined or left for 2.5 seconds, the draw happens by itself: every finger but one disappears, and that one gets
+the red circle.
 
 It needs a touch screen, and the device sets how many fingers can be held. iPhones follow five and cancel them all when
 a sixth lands, so from there the marks stay with nobody holding: everyone lifts, anyone left out presses once to add a
 mark, up to eight, and a button starts the draw. If a device drops fewer than five touches, that's some gesture getting
 in the way, so the page says so and the round starts over.
 
-![Four fingers on a phone held down, each on its own color, then the last one circled in red pen](docs/images/fingers.png)
+![Four fingers on a phone held down, each on its own color, then the picked one alone, circled in red pen](docs/images/fingers.png)
 
 ## Details
 
@@ -83,9 +83,8 @@ redraws values that would cause modulo bias, and `shuffle` is a Fisher-Yates shu
   probability 1/n however the rungs fall, and the results are shuffled along the bottom so the covered slots give
   nothing away. `features/ladder/ladder.test.ts` checks this, including with a ladder whose rungs always fall the same
   way.
-- **Fingers:** the order fingers are rubbed out in is a uniform shuffle, made when the draw starts, so where or when a
-  finger landed makes no difference. The page can't tell whose finger is whose, though: someone using two gets two
-  chances.
+- **Fingers:** one is drawn uniformly from all the fingers down at that moment, so where or when a finger landed makes no
+  difference. The page can't tell whose finger is whose, though: someone using two gets two chances.
 
 Randomness that's only for looks (the wobble of hand-drawn lines, the faces dice show before the first roll) comes from a
 seeded PRNG, so it's the same on every render. It's never used for a pick.

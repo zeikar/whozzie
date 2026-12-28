@@ -7,19 +7,17 @@ import { PickerLayout } from "@/components/picker/PickerLayout";
 import { Button, type ButtonProps } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { cx } from "@/lib/cx";
-import { shuffle } from "@/lib/random";
+import { randomInt } from "@/lib/random";
 import { pickerHref } from "@/lib/site";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useTouchScreen } from "@/lib/use-touch-screen";
 import { FingerMark } from "./FingerMark";
-import { EMPTY_ROUND, MIN_FINGERS, draw, isOut, pickedFinger, rubOut, touch } from "./round";
-import { FULL_NOTE_MS, HOLD_MS, rubOutDelay } from "./timing";
+import { EMPTY_ROUND, MIN_FINGERS, draw, touch } from "./round";
+import { FULL_NOTE_MS, HOLD_MS } from "./timing";
 
 const FingersDoodle = PICKER_DOODLES.fingers;
 
 export function FingersPicker() {
   const t = useTranslations("fingers");
-  const reducedMotion = useReducedMotion();
   const touchScreen = useTouchScreen();
 
   const [round, setRound] = useState(EMPTY_ROUND);
@@ -28,11 +26,11 @@ export function FingersPicker() {
 
   const surfaceRef = useRef<HTMLDivElement>(null);
 
-  const { fingers, prints, refused, order, out } = round;
-  const picked = pickedFinger(round);
+  const { fingers, prints, refused } = round;
+  const picked = fingers.find((finger) => finger.key === round.picked);
   // The pad covers the screen while in use: more room for hands, and no links to press by accident.
   const open = fingers.length > 0;
-  const printing = prints && !order;
+  const printing = prints && !picked;
   const enough = fingers.length >= MIN_FINGERS;
   const holdKey = fingers.map((finger) => finger.key).join();
 
@@ -59,28 +57,17 @@ export function FingersPicker() {
   }, [touchScreen]);
 
   function start() {
-    const shuffled = shuffle(fingers.map((finger) => finger.key));
-    setRound((current) => {
-      const drawn = draw(current, shuffled);
-      return reducedMotion ? rubOut(drawn, Infinity) : drawn;
-    });
+    const { key } = fingers[randomInt(fingers.length)];
+    setRound((current) => draw(current, key));
   }
 
-  // Everyone has held still long enough: fix the players and draw.
+  // Everyone has held still long enough.
   const startHeld = useEffectEvent(start);
   useEffect(() => {
-    if (order || prints || !enough) return;
+    if (picked || prints || !enough) return;
     const timer = setTimeout(startHeld, HOLD_MS);
     return () => clearTimeout(timer);
-  }, [order, prints, enough, holdKey]);
-
-  // Then rub out one finger after another until the pick is left.
-  const left = order ? order.length - out : 0;
-  useEffect(() => {
-    if (left < 2) return;
-    const timer = setTimeout(() => setRound((current) => rubOut(current)), rubOutDelay(left));
-    return () => clearTimeout(timer);
-  }, [left]);
+  }, [picked, prints, enough, holdKey]);
 
   useEffect(() => {
     if (!refused) return;
@@ -95,19 +82,17 @@ export function FingersPicker() {
 
   const status = picked
     ? t("picked")
-    : order
-      ? t("drawing")
-      : refused
-        ? t("full")
-        : prints
-          ? t("prints")
-          : enough
-            ? t("hold")
-            : open
-              ? t("oneMore")
-              : lost
-                ? t("lost")
-                : t("start");
+    : refused
+      ? t("full")
+      : prints
+        ? t("prints")
+        : enough
+          ? t("hold")
+          : open
+            ? t("oneMore")
+            : lost
+              ? t("lost")
+              : t("start");
 
   return (
     <PickerLayout picker="fingers">
@@ -132,17 +117,15 @@ export function FingersPicker() {
                   y={y}
                   holdKey={holdKey}
                   state={
-                    picked?.key === key
-                      ? "picked"
-                      : isOut(round, key)
-                        ? "out"
-                        : order
-                          ? "in"
-                          : prints
-                            ? "still"
-                            : enough
-                              ? "holding"
-                              : "waiting"
+                    picked
+                      ? picked.key === key
+                        ? "picked"
+                        : "out"
+                      : prints
+                        ? "still"
+                        : enough
+                          ? "holding"
+                          : "waiting"
                   }
                 />
               ))}
@@ -151,7 +134,7 @@ export function FingersPicker() {
               className={cx(
                 "pointer-events-none absolute inset-0 flex flex-col items-center gap-5 px-8 py-[max(1.5rem,5dvh)] text-center",
                 // While prints gather, the buttons keep to the middle, as hands reach in from the edges. In play the
-                // status keeps to the top; the verdict sits in whichever half the picked finger isn't.
+                // status keeps to the top; after the draw, the button sits in whichever half the picked finger isn't.
                 !open || printing
                   ? "justify-center"
                   : picked && picked.y < window.innerHeight / 2
@@ -163,7 +146,8 @@ export function FingersPicker() {
               <p
                 aria-live="polite"
                 className={cx(
-                  "sketch-sm bg-card/85 px-3 font-hand font-bold text-balance",
+                  // The red circle says it all to anyone who can see it.
+                  picked ? "sr-only" : "sketch-sm bg-card/85 px-3 font-hand font-bold text-balance",
                   // Always two lines high, so the buttons don't move when the shorter "full" note shows.
                   printing ? "min-h-[2lh] max-w-72 content-center text-2xl/8 whitespace-pre-line" : "max-w-md text-3xl/9",
                 )}
@@ -171,7 +155,11 @@ export function FingersPicker() {
                 {status}
               </p>
               {!open && !lost && <p className="max-w-sm text-ink-soft">{t("startHint")}</p>}
-              {picked && <PadButton onPress={reset}>{t("again")}</PadButton>}
+              {picked && (
+                <div className="finger-again">
+                  <PadButton onPress={reset}>{t("again")}</PadButton>
+                </div>
+              )}
               {printing && (
                 <div className="flex flex-col gap-3">
                   <PadButton size="md" onPress={start}>{t("begin", { count: fingers.length })}</PadButton>

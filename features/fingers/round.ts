@@ -1,6 +1,6 @@
 /**
- * One round of Fingers: who has a finger on the screen, and after the draw, who
- * has been rubbed out. Every function returns a new Round (or the same one when
+ * One round of Fingers: who has a finger on the screen, and after the draw, whose
+ * was picked. Every function returns a new Round (or the same one when
  * nothing changes), so the picker can hold it in plain React state.
  */
 
@@ -40,25 +40,12 @@ export type Round = {
   prints: boolean;
   /** Someone just pressed for a print with no room left. */
   refused: boolean;
-  /**
-   * Finger keys in the order they're rubbed out, ending with the pick. Null until
-   * the draw, while fingers can still come and go.
-   */
-  order: readonly number[] | null;
-  /** How many of `order` are rubbed out so far. */
-  out: number;
+  /** Key of the picked finger. Null until the draw, while fingers can still come and go. */
+  picked: number | null;
   nextKey: number;
 };
 
-export const EMPTY_ROUND: Round = { fingers: [], prints: false, refused: false, order: null, out: 0, nextKey: 0 };
-
-/** The picked finger, once every other one is rubbed out. */
-export function pickedFinger({ fingers, order, out }: Round): Finger | null {
-  if (!order || out < order.length - 1) return null;
-  return fingers.find((finger) => finger.key === order[order.length - 1]) ?? null;
-}
-
-export const isOut = ({ order, out }: Round, key: number) => order !== null && order.indexOf(key) < out;
+export const EMPTY_ROUND: Round = { fingers: [], prints: false, refused: false, picked: null, nextKey: 0 };
 
 /** The parts of a TouchEvent a round needs. */
 export type TouchChange = {
@@ -74,7 +61,7 @@ export type TouchChange = {
  * device can't follow them all, their prints stand in for them.
  */
 export function touch(round: Round, { type, touches, changed }: TouchChange): Round {
-  if (round.order) return follow(round, touches);
+  if (round.picked !== null) return follow(round, touches);
   if (round.prints) return type === "touchstart" ? addPrints(round, changed) : round;
   if (type === "touchcancel" && round.fingers.length >= PRINTS_FROM) {
     return { ...round, prints: true, fingers: round.fingers.map((finger) => ({ ...finger, touch: null })) };
@@ -88,7 +75,7 @@ export function touch(round: Round, { type, touches, changed }: TouchChange): Ro
 
 /**
  * Moves each finger with its touch. One whose touch is gone keeps its last spot, so
- * letting go doesn't get anyone out of the draw.
+ * the picked mark is still there once everyone lets go.
  */
 function follow(round: Round, touches: readonly TouchPoint[]): Round {
   return {
@@ -120,20 +107,9 @@ function addPrints(round: Round, presses: readonly TouchPoint[]): Round {
   }, round);
 }
 
-/**
- * Fixes the players and the order they're rubbed out in: a shuffle of the finger
- * keys. Ignored if the fingers changed since the shuffle, or are too few.
- */
-export function draw(round: Round, order: readonly number[]): Round {
-  const { fingers } = round;
-  if (round.order || fingers.length < MIN_FINGERS || order.length !== fingers.length) return round;
-  if (!fingers.every((finger) => order.includes(finger.key))) return round;
-  return { ...round, order };
-}
-
-/** Rubs out the next `count` fingers; the pick always stays. */
-export function rubOut(round: Round, count = 1): Round {
-  if (!round.order) return round;
-  const out = Math.min(round.out + count, round.order.length - 1);
-  return out === round.out ? round : { ...round, out };
+/** Picks the finger with this key. Ignored if it's gone, or there are too few to draw between. */
+export function draw(round: Round, key: number): Round {
+  const { fingers, picked } = round;
+  if (picked !== null || fingers.length < MIN_FINGERS || !fingers.some((finger) => finger.key === key)) return round;
+  return { ...round, picked: key };
 }

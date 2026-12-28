@@ -213,12 +213,12 @@
       "how": {
         "title": "How to play",
         "step1": "Lay a phone or tablet flat and have two or more people each put one finger on the pad. It opens up to fill the screen.",
-        "step2": "Hold still. When no one has joined or left for a moment, the draw starts by itself.",
-        "step3": "Fingers are rubbed out one by one, and the last one gets the red circle. Letting go after the draw starts doesn't get you out of it."
+        "step2": "Hold still. When no one has joined or left for a moment, the draw happens by itself.",
+        "step3": "Every finger but one disappears. The one in the red circle is it."
       },
       "fair": {
         "title": "Is it fair?",
-        "body": "Every finger has the same chance, wherever it is and whenever it landed. The order is shuffled in your browser with cryptographic randomness (Web Crypto) once the draw starts. Just watch for anyone sneaking in a second finger."
+        "body": "Every finger has the same chance, wherever it is and whenever it landed. The pick is made in your browser with cryptographic randomness (Web Crypto). Just watch for anyone sneaking in a second finger."
       },
       "uses": {
         "title": "Good for",
@@ -229,8 +229,7 @@
     "startHint": "Two or more people. Hold still and it starts by itself.",
     "oneMore": "One more finger…",
     "hold": "Hold still…",
-    "drawing": "Who's it gonna be?",
-    "picked": "The red circle is it!",
+    "picked": "One finger is picked.",
     "again": "Go again",
     "lost": "The screen lost track of your fingers. Lift them all and try again.",
     "prints": "iPhones stop at five!\nLet go! Left out? Press.",
