@@ -164,9 +164,8 @@ export function FingersPicker() {
                 aria-live="polite"
                 className={cx(
                   "sketch-sm bg-card/85 px-3 font-hand font-bold text-balance",
-                  // Narrow, to leave the sides for prints, and always two lines high, so the
-                  // buttons don't move when the shorter "full" note shows.
-                  printing ? "min-h-[2lh] max-w-60 content-center text-2xl/8" : "max-w-md text-3xl/9",
+                  // Always two lines high, so the buttons don't move when the shorter "full" note shows.
+                  printing ? "min-h-[2lh] max-w-72 content-center text-2xl/8 whitespace-pre-line" : "max-w-md text-3xl/9",
                 )}
               >
                 {status}
