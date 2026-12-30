@@ -1,6 +1,6 @@
 [English](README.md) | **한국어**
 
-![Whozzie, 누가 걸릴까? 모눈종이 위에 그린 돌림판, 3D 주사위, 사다리타기](docs/images/hero.png)
+![Whozzie, 누가 걸릴까? 모눈종이 위에 그린 돌림판, 3D 주사위, 사다리타기, 손가락 자국](docs/images/hero.png)
 
 # Whozzie
 

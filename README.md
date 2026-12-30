@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md)
 
-![Whozzie, Who's it gonna be? A wheel, 3D dice and a ladder game drawn on graph paper](docs/images/hero.png)
+![Whozzie, Who's it gonna be? A wheel, 3D dice, a ladder game and finger marks drawn on graph paper](docs/images/hero.png)
 
 # Whozzie
 
